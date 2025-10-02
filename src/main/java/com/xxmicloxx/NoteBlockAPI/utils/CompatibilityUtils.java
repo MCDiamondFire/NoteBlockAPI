@@ -72,8 +72,10 @@ public class CompatibilityUtils {
 			Class<?> soundParameter = getSoundParameterClass(sound);
 
 			if (soundCategory) {
-				method = Player.class.getMethod("playSound", Location.class, soundParameter,
-						getSoundCategoryClass(), float.class, float.class);
+				// DiamondFire start - hardcode modern classes
+				method = Player.class.getMethod("playSound", Location.class, Sound.class,
+						org.bukkit.SoundCategory.class, float.class, float.class);
+				// DiamondFire end
 			} else {
 				method = Player.class.getMethod("playSound", Location.class, soundParameter,
 						float.class, float.class);
